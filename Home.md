@@ -1,0 +1,52 @@
+
+sudo docker login 
+
+```
+With your docker hub account / password
+```
+
+sudo docker pull store/oracle/database-enterprise:12.2.0.1-slim
+
+sudo docker run -dit --name oracle -p 1521:1521 store/oracle/database-enterprise:12.2.0.1-slim
+
+sudo docker exec -it oracle bash
+```
+	sqlplus sys/Oradoc_db1@ORCLCDB as sysdba
+
+	alter session set "_ORACLE_SCRIPT"=true;
+	
+	create user HAPS identified by HAPS;
+	
+	grant connect, resource, dba to HAPS;
+```
+	
+	
+sudo docker exec -it oracle bash -c "cat /home/oracle/.bashrc"
+
+sudo docker exec -it oracle bash -c "echo \"export TZ='Asia/Seoul'\" >> /home/oracle/.bashrc"
+	
+sudo docker exec -it oracle bash -c "source /home/oracle/.bashrc; sqlplus sys/Oradoc_db1@ORCLCDB as sysdba"
+```
+	update sys.props$ set value$='KOREAN_KOREA.UTF8' where name='NLS_LANGUAGE';
+	
+	update sys.props$ set value$='UTF8' where name='NLS_CHARACTERSET';
+	
+	update sys.props$ set value$='UTF8' where name='NLS_NCHAR_CHARACTERSET';
+	
+	
+        // 3 bytes --> 2 bytes 
+	update sys.props$ set value$='KO16MSWIN949' where name='NLS_CHARACTERSET';
+	update sys.props$ set value$='KO16MSWIN949' where name='NLS_NCHAR_CHARACTERSET';
+	update sys.props$ set value$='AMERICAN_AMERICA.KO16MSWIN949' where name='NLS_LANGUAGE';
+	
+	commit;
+	
+	
+	shutdown immediate;
+	
+	conn / as sysdba;
+	
+	startup;
+ ```
+ 
+ 
