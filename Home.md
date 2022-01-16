@@ -49,4 +49,13 @@ sudo docker exec -it oracle bash -c "source /home/oracle/.bashrc; sqlplus sys/Or
 	startup;
  ```
  
+Connect With DBEAVER
+```
+Host: 192.168.1.4 (Your server ip)
+Service Name: ORCLPDB1.localdomain
+User: SYS
+Role: AS SYSDBA
+Password: Oradoc_db1
+```
+
  
