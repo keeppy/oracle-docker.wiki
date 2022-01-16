@@ -7,7 +7,7 @@ With your docker hub account / password
 
 sudo docker pull store/oracle/database-enterprise:12.2.0.1-slim
 
-sudo docker run -dit --name oracle -p 1521:1521 store/oracle/database-enterprise:12.2.0.1-slim
+sudo docker run -dit --name oracle -p 1521:1521 -P store/oracle/database-enterprise:12.2.0.1-slim
 
 sudo docker exec -it oracle bash
 ```
