@@ -15,9 +15,9 @@ sudo docker exec -it oracle bash
 
 	alter session set "_ORACLE_SCRIPT"=true;
 	
-	create user HAPS identified by HAPS;
+	create user dbuser1 identified by dbuser1;
 	
-	grant connect, resource, dba to HAPS;
+	grant connect, resource, dba to dbuser1;
 ```
 	
 	
